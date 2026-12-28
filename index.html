@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // viewport-fit=cover lets the app use the space beside an iPhone's notch and above its home
+      // bar (the CSS pads with the safe-area values). Some Android browsers, like Samsung Internet,
+      // draw the page under the status bar and camera when it's on but report no safe area, which
+      // cut off the top of every screen. Android doesn't need it, so it's only turned on for Apple.
+      (function () {
+        var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (!apple) return;
+        var meta = document.querySelector('meta[name="viewport"]');
+        meta.setAttribute('content', meta.getAttribute('content') + ', viewport-fit=cover');
+      })();
+    </script>
+    <meta name="description" content="A kitten friend, calm-down helpers and star rewards for 4 and 5 year olds." />
+    <meta name="theme-color" content="#CFE6FF" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="SuperStars" />
+    <link rel="icon" href="/superstars-app/icons/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/superstars-app/icons/apple-touch-icon.png" />
+    <title>SuperStars</title>
+    <script>
+      // An update can switch over while an older page is still loading, leaving that page
+      // asking for files that are gone (a blank screen). If a script or stylesheet fails to
+      // load, load the page again once: the reload gets the new version's matching files.
+      addEventListener(
+        'error',
+        function (e) {
+          var t = e.target;
+          if (!t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK')) return;
+          if (sessionStorage.getItem('superstars-file-retry')) return;
+          sessionStorage.setItem('superstars-file-retry', '1');
+          location.reload();
+        },
+        true,
+      );
+    </script>
+    <script type="module" crossorigin src="/superstars-app/assets/index-BZj8JLNm.js"></script>
+    <link rel="modulepreload" crossorigin href="/superstars-app/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/superstars-app/assets/dexie-DXCue7KT.js">
+    <link rel="modulepreload" crossorigin href="/superstars-app/assets/react-CnlXmQIa.js">
+    <link rel="modulepreload" crossorigin href="/superstars-app/assets/vendor-BvH5i-0i.js">
+    <link rel="modulepreload" crossorigin href="/superstars-app/assets/zod-BqlLCuCF.js">
+    <link rel="stylesheet" crossorigin href="/superstars-app/assets/vendor-qqyzMj6O.css">
+    <link rel="stylesheet" crossorigin href="/superstars-app/assets/index-q69Z6_SI.css">
+  <link rel="manifest" href="/superstars-app/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+    <div id="modal-root"></div>
+  </body>
+</html>
